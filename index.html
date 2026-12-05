@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>SAKSHAR AI - Learn Anything</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#050505',
+            secondary: '#151515',
+            accent: '#FFD700',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #050505; color: white; font-family: system-ui, sans-serif; }
+    .chat-user { background: linear-gradient(135deg, #FFD700, #E6C200); color: #050505; }
+    .chat-ai { background: #151515; border: 1px solid #333; }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-thumb { background: #FFD700; border-radius: 4px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-secondary border-b border-gray-800 p-4 flex items-center justify-between sticky top
