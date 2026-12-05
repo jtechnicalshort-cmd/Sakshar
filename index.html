@@ -29,4 +29,247 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Header -->
-  <header class="bg-secondary border-b border-gray-800 p-4 flex items-center justify-between sticky top
+  <header class="bg-secondary border-b border-gray-800 p-4 flex items-center justify-between sticky top-0 z-50">
+    <div class="flex items-center gap-2">
+      <div class="w-9 h-9 bg-accent rounded-xl flex items-center justify-center text-black font-bold text-lg">S</div>
+      <div>
+        <h1 class="font-bold text-accent text-lg leading-tight">SAKSHAR AI</h1>
+        <p class="text-[10px] text-gray-400">Learn Anything. Anywhere.</p>
+      </div>
+    </div>
+    <button onclick="showPage('home')" class="text-sm text-gray-400">होम</button>
+  </header>
+
+  <!-- Pages -->
+  <main class="flex-1 overflow-y-auto">
+
+    <!-- HOME -->
+    <div id="home" class="page p-4">
+      <div class="text-center py-8">
+        <div class="w-20 h-20 bg-accent rounded-3xl flex items-center justify-center text-4xl font-black text-black mx-auto mb-4">S</div>
+        <h2 class="text-3xl font-bold mb-2">SAKSHAR <span class="text-accent">AI</span></h2>
+        <p class="text-gray-400 mb-6">बच्चों के लिए स्मार्ट AI टीचर</p>
+        <p class="text-sm text-gray-500 mb-8">हिंदी • English • और भी भाषाएँ</p>
+        
+        <div class="grid grid-cols-2 gap-3 max-w-sm mx-auto">
+          <button onclick="showPage('chat')" class="bg-accent text-black font-bold py-4 rounded-2xl text-lg">AI चैट</button>
+          <button onclick="showPage('games')" class="bg-secondary border border-gray-700 py-4 rounded-2xl">गेम्स</button>
+          <button onclick="showPage('study')" class="bg-secondary border border-gray-700 py-4 rounded-2xl">स्टडी</button>
+          <button onclick="showPage('about')" class="bg-secondary border border-gray-700 py-4 rounded-2xl">अबाउट</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAT -->
+    <div id="chat" class="page hidden flex flex-col h-[calc(100vh-64px)]">
+      <div id="chatBox" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+      <div class="p-3 bg-secondary border-t border-gray-800">
+        <div class="flex gap-2">
+          <input id="userInput" type="text" placeholder="अपना सवाल लिखो..." 
+            class="flex-1 bg-primary border border-gray-700 rounded-xl px-4 py-3 text-sm outline-none focus:border-accent"
+            onkeypress="if(event.key==='Enter') sendMessage()">
+          <button onclick="sendMessage()" class="bg-accent text-black font-bold px-5 rounded-xl">भेजो</button>
+        </div>
+        <p class="text-[10px] text-gray-500 mt-2 text-center">SAKSHAR AI • Created by Sakshar Jaiswal</p>
+      </div>
+    </div>
+
+    <!-- GAMES -->
+    <div id="games" class="page hidden p-4">
+      <h2 class="text-2xl font-bold mb-4 text-accent">Learning Games</h2>
+      <div class="space-y-3">
+        <button onclick="startQuiz('gk')" class="w-full bg-secondary border border-gray-700 p-4 rounded-2xl text-left">
+          <div class="font-bold">GK Quiz</div>
+          <div class="text-sm text-gray-400">General Knowledge</div>
+        </button>
+        <button onclick="startQuiz('math')" class="w-full bg-secondary border border-gray-700 p-4 rounded-2xl text-left">
+          <div class="font-bold">Mathematics Challenge</div>
+          <div class="text-sm text-gray-400">गणित के सवाल</div>
+        </button>
+        <button onclick="startQuiz('science')" class="w-full bg-secondary border border-gray-700 p-4 rounded-2xl text-left">
+          <div class="font-bold">Science Quiz</div>
+          <div class="text-sm text-gray-400">विज्ञान</div>
+        </button>
+      </div>
+      <div id="quizArea" class="mt-6 hidden"></div>
+    </div>
+
+    <!-- STUDY -->
+    <div id="study" class="page hidden p-4">
+      <h2 class="text-2xl font-bold mb-4 text-accent">Study Hub</h2>
+      <p class="text-gray-400 mb-4 text-sm">कक्षा 1 से 12 • CBSE • ICSE</p>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-secondary p-4 rounded-2xl border border-gray-700">गणित</div>
+        <div class="bg-secondary p-4 rounded-2xl border border-gray-700">विज्ञान</div>
+        <div class="bg-secondary p-4 rounded-2xl border border-gray-700">अंग्रेज़ी</div>
+        <div class="bg-secondary p-4 rounded-2xl border border-gray-700">हिंदी</div>
+        <div class="bg-secondary p-4 rounded-2xl border border-gray-700">सामाजिक</div>
+        <div class="bg-secondary p-4 rounded-2xl border border-gray-700">कंप्यूटर</div>
+      </div>
+      <p class="text-sm text-gray-500 mt-6">AI चैट में जाकर किसी भी टॉपिक का explanation माँग सकते हो।</p>
+    </div>
+
+    <!-- ABOUT -->
+    <div id="about" class="page hidden p-4">
+      <h2 class="text-2xl font-bold mb-4 text-accent">About</h2>
+      <p class="text-gray-300 leading-relaxed mb-4">
+        <b>SAKSHAR AI</b> बच्चों और छात्रों के लिए बनाया गया एक स्मार्ट AI लर्निंग प्लेटफॉर्म है।
+      </p>
+      <p class="text-gray-400 text-sm mb-4">
+        Created by <span class="text-accent font-bold">Sakshar Jaiswal</span>
+      </p>
+      <p class="text-gray-500 text-sm">Learn Anything. Anywhere. In Every Language.</p>
+    </div>
+
+  </main>
+
+  <script>
+    // ====================== IMPORTANT ======================
+    // यहाँ अपनी Groq API Key डालो
+    const GROQ_API_KEY = "YAHAN_APNI_GROQ_API_KEY_DALO";
+    // =======================================================
+
+    const chatBox = document.getElementById('chatBox');
+    let messages = [];
+
+    function showPage(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+      document.getElementById(page).classList.remove('hidden');
+      if(page === 'chat' && messages.length === 0) {
+        addMessage('ai', 'नमस्ते! मैं SAKSHAR AI हूँ। तुम मुझसे किसी भी विषय का सवाल पूछ सकते हो — हिंदी या अंग्रेज़ी में।');
+      }
+    }
+
+    function addMessage(role, text) {
+      const div = document.createElement('div');
+      div.className = `max-w-[85%] rounded-2xl px-4 py-3 text-sm ${role === 'user' ? 'chat-user ml-auto' : 'chat-ai'}`;
+      div.innerText = text;
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById('userInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      if (GROQ_API_KEY === "YAHAN_APNI_GROQ_API_KEY_DALO") {
+        addMessage('ai', '⚠️ पहले अपनी Groq API Key डालो (कोड में ऊपर की तरफ)।');
+        return;
+      }
+
+      addMessage('user', text);
+      input.value = '';
+      messages.push({ role: 'user', content: text });
+
+      const loading = document.createElement('div');
+      loading.className = 'chat-ai max-w-[85%] rounded-2xl px-4 py-3 text-sm text-gray-400';
+      loading.innerText = 'सोच रहा हूँ...';
+      chatBox.appendChild(loading);
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      try {
+        const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${GROQ_API_KEY}`
+          },
+          body: JSON.stringify({
+            model: 'llama-3.3-70b-versatile',
+            messages: [
+              {
+                role: 'system',
+                content: 'तुम SAKSHAR AI हो। बच्चों और छात्रों के लिए एक दोस्ताना, सरल और स्मार्ट टीचर हो। हमेशा आसान भाषा में जवाब दो। यूज़र जिस भाषा में पूछे उसी भाषा में जवाब दो (हिंदी/English)। Created by Sakshar Jaiswal.'
+              },
+              ...messages
+            ],
+            temperature: 0.7,
+            max_tokens: 1024
+          })
+        });
+
+        const data = await res.json();
+        loading.remove();
+
+        if (data.choices && data.choices[0]) {
+          const reply = data.choices[0].message.content;
+          addMessage('ai', reply);
+          messages.push({ role: 'assistant', content: reply });
+        } else {
+          addMessage('ai', 'माफ़ करना, कुछ गड़बड़ हो गई। API Key चेक करो।');
+        }
+      } catch (err) {
+        loading.remove();
+        addMessage('ai', 'नेटवर्क या API में समस्या है। बाद में कोशिश करो।');
+      }
+    }
+
+    // Simple Quiz
+    const quizzes = {
+      gk: [
+        { q: 'भारत की राजधानी क्या है?', options: ['मुंबई', 'नई दिल्ली', 'कोलकाता', 'चेन्नई'], a: 1 },
+        { q: 'सबसे बड़ा ग्रह कौन सा है?', options: ['पृथ्वी', 'मंगल', 'बृहस्पति', 'शनि'], a: 2 },
+        { q: 'ताजमहल कहाँ है?', options: ['दिल्ली', 'आगरा', 'जयपुर', 'लखनऊ'], a: 1 }
+      ],
+      math: [
+        { q: '15 × 4 = ?', options: ['45', '60', '50', '55'], a: 1 },
+        { q: '100 ÷ 5 = ?', options: ['15', '20', '25', '30'], a: 1 },
+        { q: '12 + 28 = ?', options: ['30', '40', '38', '42'], a: 1 }
+      ],
+      science: [
+        { q: 'पानी का सूत्र क्या है?', options: ['CO2', 'H2O', 'O2', 'NaCl'], a: 1 },
+        { q: 'पेड़ क्या छोड़ते हैं?', options: ['ऑक्सीजन', 'कार्बन डाइऑक्साइड', 'नाइट्रोजन', 'हीलियम'], a: 0 },
+        { q: 'सूरज किस चीज़ से बना है?', options: ['पानी', 'पत्थर', 'गैस', 'मिट्टी'], a: 2 }
+      ]
+    };
+
+    let currentQuiz = [];
+    let qIndex = 0;
+    let score = 0;
+
+    function startQuiz(type) {
+      currentQuiz = quizzes[type];
+      qIndex = 0;
+      score = 0;
+      document.getElementById('quizArea').classList.remove('hidden');
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const area = document.getElementById('quizArea');
+      if (qIndex >= currentQuiz.length) {
+        area.innerHTML = `<div class="bg-secondary p-6 rounded-2xl text-center">
+          <div class="text-3xl font-bold text-accent mb-2">\( {score}/ \){currentQuiz.length}</div>
+          <p>तुम्हारा स्कोर</p>
+          <button onclick="document.getElementById('quizArea').classList.add('hidden')" class="mt-4 bg-accent text-black px-6 py-2 rounded-xl font-bold">बंद करो</button>
+        </div>`;
+        return;
+      }
+      const q = currentQuiz[qIndex];
+      area.innerHTML = `
+        <div class="bg-secondary p-5 rounded-2xl border border-gray-700">
+          <div class="text-sm text-gray-400 mb-2">सवाल \( {qIndex + 1}/ \){currentQuiz.length}</div>
+          <div class="font-bold mb-4">${q.q}</div>
+          <div class="space-y-2">
+            ${q.options.map((opt, i) => `
+              <button onclick="checkAnswer(${i})" class="w-full text-left p-3 rounded-xl bg-primary border border-gray-700 hover:border-accent">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function checkAnswer(selected) {
+      if (selected === currentQuiz[qIndex].a) score++;
+      qIndex++;
+      showQuestion();
+    }
+
+    // Start on home
+    showPage('home');
+  </script>
+</body>
+</html>
